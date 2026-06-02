@@ -52,13 +52,13 @@ ProgressServiceImpl progressImpl;
             return sessionService.returnSession(id);
    }
    @PatchMapping("/api/v1/sessions/{sessionId}/progress")
-   public ProgressUpdateDetails progressUpdate(@PathVariable String id,@RequestBody int timeWatch){
+   public SessionDetail progressUpdate(@PathVariable String id,@RequestBody int timeWatch){
                 SessionDetail s= sessionService.returnSession(id);
        Video v= new Video(101,20,120);
        if(timeWatch>v.totalTimeDuration) return null;
        int time=Math.max(0,Math.min(timeWatch,v.totalTimeDuration));
        s.setResumefrom(time);
-       return progressImpl.saveProgress(s.getUser_id(),s.getVideoId(), timeWatch);
+       return s;
    }
 
    @PostMapping("/api/v1/sessions/{sessionId}/end")
